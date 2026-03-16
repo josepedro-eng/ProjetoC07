@@ -4,7 +4,7 @@ from mysql.connector import Error
 HOST = 'localhost'
 USER = 'root'
 PASSWORD = 'Root' 
-DATABASE = 'ProjetoCO7'
+DATABASE = 'CO7'
 
 def get_connection():
     try:

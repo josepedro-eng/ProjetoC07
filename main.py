@@ -40,8 +40,7 @@ def main():
     print(f"{Colors.OKGREEN}Conexão estabelecida com sucesso!{Colors.ENDC}\n")
     time.sleep(0.5)
 
-    # === PROFESSORES ===
-    titulo("📘 PROFESSORES")
+    titulo(" PROFESSORES")
     professores = Professor.read_all(connection)
     if professores:
         for p in professores:
@@ -49,8 +48,7 @@ def main():
     else:
         print(f"{Colors.WARNING}Nenhum professor encontrado.{Colors.ENDC}")
 
-    # === ALUNOS ===
-    titulo("🎓 ALUNOS")
+    titulo("ALUNOS")
     alunos = Aluno.read_all(connection)
     if alunos:
         for a in alunos:
@@ -58,8 +56,7 @@ def main():
     else:
         print(f"{Colors.WARNING}Nenhum aluno cadastrado.{Colors.ENDC}")
 
-    # === CURSOS ===
-    titulo("💻 CURSOS")
+    titulo("CURSOS")
     cursor = connection.cursor()
     cursor.execute("""
         SELECT c.titulo, p.nome AS professor_nome
@@ -76,8 +73,7 @@ def main():
         print(f"{Colors.WARNING}Nenhum curso encontrado.{Colors.ENDC}")
     cursor.close()
 
-    # === NOVOS ALUNOS ===
-    titulo("🧾 NOVOS ALUNOS")
+    titulo(" NOVOS ALUNOS")
     clientes = Cliente.read_all(connection)
     if clientes:
         for c in clientes:
@@ -85,8 +81,8 @@ def main():
     else:
         print(f"{Colors.WARNING}Nenhum cliente encontrado.{Colors.ENDC}")
 
-    # === PEDIDOS ===
-    titulo("💰 PEDIDOS")
+  
+    titulo(" PEDIDOS")
     pedidos = Pedido.read_all(connection)
     if pedidos:
         cursor = connection.cursor()
@@ -94,9 +90,9 @@ def main():
             pedido_id, cliente_nome, data_pedido, valor_total = p
 
             print(f"{Colors.BOLD}Pedido #{pedido_id}{Colors.ENDC}")
-            print(f"👤 Cliente: {Colors.OKBLUE}{cliente_nome}{Colors.ENDC}")
-            print(f"📅 Data: {Colors.OKCYAN}{data_pedido}{Colors.ENDC}")
-            print(f"💵 Total: {Colors.OKGREEN}R${valor_total:.2f}{Colors.ENDC}")
+            print(f" Cliente: {Colors.OKBLUE}{cliente_nome}{Colors.ENDC}")
+            print(f" Data: {Colors.OKCYAN}{data_pedido}{Colors.ENDC}")
+            print(f" Total: {Colors.OKGREEN}R${valor_total:.2f}{Colors.ENDC}")
 
             cursor.execute("""
                 SELECT pr.nome, ip.quantidade, ip.subtotal
@@ -107,7 +103,7 @@ def main():
             itens = cursor.fetchall()
 
             if itens:
-                print(f"{Colors.BOLD}🛒 Itens comprados:{Colors.ENDC}")
+                print(f"{Colors.BOLD} Itens comprados:{Colors.ENDC}")
                 for nome_produto, quantidade, subtotal in itens:
                     print(f"   → {Colors.OKCYAN}{nome_produto}{Colors.ENDC} "
                           f"(Qtd: {quantidade}, Subtotal: R${subtotal:.2f})")
